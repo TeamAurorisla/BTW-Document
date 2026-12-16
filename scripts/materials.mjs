@@ -11,7 +11,7 @@ import {
 import { materialReferences } from './material-references.mjs'
 
 const STAGES = new Set(['1', '2', '3', '4', '5', '通用'])
-const SCHOOLS = new Set(['炽焰', '风暴', '寒冰', '磐石', '神圣', '通用'])
+const SCHOOLS = new Set(['炽焰', '风暴', '霜寒', '磐石', '辉光', '通用'])
 const USES = new Set(['法术编纂', '法杖合成', '法术精进', '辅助材料', '通用材料'])
 
 export function validateDatabase(databasePath = DATABASE_PATH) {
@@ -122,7 +122,7 @@ export function generateMaterials(rows, references) {
       generatedMarker, '',
       '[返回材料列表](../)', '', `# ${metadataText(row.name)}`, '',
       ...(row.name_en ? [`<p lang="en">${escapeHtml(row.name_en)}</p>`, ''] : []),
-      '| 来源 | 类别 | 阶段 | 流派 |', '| --- | --- | --- | --- |',
+      '| 来源 | 类别 | 阶段 | 法系 |', '| --- | --- | --- | --- |',
       `| ${metadataText(row.origin)} | ${metadataText(row.category)} | ${metadataText(row.stage)} | ${metadataText(splitTags(row.school).join('、'))} |`, '',
       '## 描述', '', row.description || '暂未填写。', '',
       '## 获取与配方', '', row.acquisition || '暂未填写。', '',

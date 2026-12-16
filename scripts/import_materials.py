@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 ID_MAP_PATH = Path(__file__).resolve().parents[1] / "data" / "arcane-material-legacy-ids.json"
+ASPECT_NAMES = {"寒冰": "霜寒", "神圣": "辉光"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS arcane_materials (
   id TEXT NOT NULL PRIMARY KEY CHECK (length(trim(id)) > 0),
@@ -98,7 +99,7 @@ def main() -> None:
                 row["D"],
                 row["E"],
                 row["F"],
-                row["G"],
+                ";".join(ASPECT_NAMES.get(tag.strip(), tag.strip()) for tag in row["G"].split(";")),
                 row["H"],
                 row.get("I"),
                 row.get("J"),

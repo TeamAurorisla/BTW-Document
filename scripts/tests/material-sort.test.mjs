@@ -13,12 +13,12 @@ test('stages sort numerically in both directions and common stages remain last',
 })
 
 test('school sorting compares canonical tag sets instead of stored tag order', () => {
-  const rows = [material('holy', { school: ['神圣'] }), material('mixed', { school: ['神圣', '炽焰'] }), material('fire', { school: ['炽焰'] }), material('storm', { school: ['风暴'] })]
+  const rows = [material('holy', { school: ['辉光'] }), material('mixed', { school: ['辉光', '炽焰'] }), material('fire', { school: ['炽焰'] }), material('storm', { school: ['风暴'] })]
   assert.deepEqual(ids(sortMaterials(rows, 'school')), ['fire', 'mixed', 'storm', 'holy'])
   assert.deepEqual(ids(sortMaterials(rows, 'school', 'desc')), ['holy', 'storm', 'mixed', 'fire'])
   const reorderedTags = rows.map((row) => ({ ...row, school: [...row.school].reverse() }))
   assert.deepEqual(ids(sortMaterials(rows, 'school')), ids(sortMaterials(reorderedTags, 'school')))
-  assert.deepEqual(rows[1].school, ['神圣', '炽焰'])
+  assert.deepEqual(rows[1].school, ['辉光', '炽焰'])
 })
 
 test('name ties are deterministic and empty families stay last in either direction', () => {

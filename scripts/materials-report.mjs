@@ -7,7 +7,7 @@ import { ROOT, FIELDS, LEGACY_MATERIAL_IDS, normalizeTags, readMaterialRows } fr
 const DATABASE_GIT_PATH = 'data/arcane_materials.sqlite'
 const LABELS = {
   id: 'ID', name: '名称', origin: '来源', category: '类别', description: '描述',
-  uses: '用途', stage: '阶段', school: '流派', acquisition: '获取与配方', notes: '备注', family: '族', name_en: '英文名',
+  uses: '用途', stage: '阶段', school: '法系', acquisition: '获取与配方', notes: '备注', family: '族', name_en: '英文名',
 }
 
 function comparable(field, value) {

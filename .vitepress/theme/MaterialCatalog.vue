@@ -13,7 +13,7 @@ const ready = ref(false)
 const names = new Map(materials.map((material) => [material.id, material.name]))
 const dimensions = [
   { key: 'origin', label: '来源' }, { key: 'category', label: '类别' },
-  { key: 'stage', label: '阶段' }, { key: 'school', label: '流派' },
+  { key: 'stage', label: '阶段' }, { key: 'school', label: '法系' },
   { key: 'uses', label: '用途' }, { key: 'family', label: '族' },
 ] as const
 const options = Object.fromEntries(dimensions.map(({ key }) => [key,

@@ -1,6 +1,6 @@
 export const sortFields = [
   { key: 'name', label: '名称' },
-  { key: 'school', label: '流派' },
+  { key: 'school', label: '法系' },
   { key: 'stage', label: '阶段' },
   { key: 'origin', label: '来源' },
   { key: 'category', label: '类别' },
@@ -10,7 +10,7 @@ export const sortFields = [
 
 const collator = new Intl.Collator('zh-CN', { numeric: true })
 const orders = {
-  school: ['炽焰', '风暴', '寒冰', '磐石', '神圣', '通用'],
+  school: ['炽焰', '风暴', '霜寒', '磐石', '辉光', '通用'],
   origin: ['原版', '新增'],
   category: ['原材料', '战利品', '加工品', '源质'],
   uses: ['法术编纂', '法杖合成', '法术精进', '辅助材料', '通用材料'],
